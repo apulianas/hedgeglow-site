@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Up Home Assistant · Hedgeglow</title>
+<meta name="description" content="Use Home Assistant and BTAlliance so Hedgeglow can reach your yard lights when you're out of Bluetooth range.">
+<link rel="canonical" href="https://hedgeglow.ampcreative.studio/support/home-assistant/">
+<link rel="icon" href="/assets/icon-512.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Hedgeglow</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#features">Features</a>
+      <a href="/support/" aria-current="page">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap narrow">
+    <p><a href="/support/">&larr; Support</a></p>
+    <h1>Set up Home Assistant</h1>
+    <p class="updated">Optional. Hedgeglow works over Bluetooth without it.</p>
+
+    <p>Bluetooth only reaches so far. If you run <a href="https://www.home-assistant.io/">Home Assistant</a> at home, Hedgeglow can send changes through it whenever your phone is out of range, from across the house or from across town. When you're close by, Hedgeglow still uses Bluetooth, because it's faster.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li><strong>Home Assistant</strong>, with <a href="https://hacs.xyz/">HACS</a> installed.</li>
+      <li><strong>Bluetooth that reaches the lights.</strong> Home Assistant needs its own Bluetooth link to the yard. A Bluetooth adapter on the Home Assistant machine works if it's close to the lights. Otherwise, use an <a href="https://esphome.io/components/bluetooth_proxy.html">ESPHome Bluetooth proxy</a>: a small ESP32 board plugged in near a window that faces the lights. It only has to reach one light, because the mesh carries the change to the rest.</li>
+      <li><strong>BTAlliance</strong>, a free, community-made Home Assistant integration for these lights.</li>
+    </ul>
+
+    <h2>1. Install BTAlliance</h2>
+    <ol>
+      <li>In Home Assistant, open <strong>HACS</strong>.</li>
+      <li>Search for <strong>BTAlliance Mesh Lights</strong>. If it isn't listed, open the menu, choose <strong>Custom repositories</strong>, add <code>https://github.com/archiconda1976/BTAlliance</code> as an Integration, then search again.</li>
+      <li>Download it, then restart Home Assistant when it asks.</li>
+    </ol>
+
+    <h2>2. Add your lights</h2>
+    <ol>
+      <li>Open <strong>Settings &gt; Devices &amp; services</strong> and choose <strong>Add Integration</strong>.</li>
+      <li>Pick <strong>BTAlliance</strong>. Choose your network, or type its name exactly as it appears in Hedgeglow.</li>
+      <li>Enter the network password. Unless someone changed it, it's <code>2846</code>.</li>
+      <li>Close Hedgeglow and the Alliance app on phones near the lights while it connects, because the lights accept only one connection at a time.</li>
+    </ol>
+    <p>Your lights and groups appear as Home Assistant lights. Try one from Home Assistant before you go on.</p>
+
+    <h2>3. Make a token for Hedgeglow</h2>
+    <ol>
+      <li>In Home Assistant, select your name at the bottom of the sidebar to open your profile.</li>
+      <li>Open the <strong>Security</strong> tab. Under <strong>Long-lived access tokens</strong>, choose <strong>Create token</strong> and name it "Hedgeglow".</li>
+      <li>Copy the token. Home Assistant shows it only once.</li>
+    </ol>
+
+    <h2>4. Connect Hedgeglow</h2>
+    <ol>
+      <li>In Hedgeglow, open <strong>Settings &gt; Home Assistant</strong>.</li>
+      <li>The address is filled in as <code>homeassistant.local:8123</code>. Change it if yours is different.</li>
+      <li>To reach the lights when you aren't home, add an <strong>Away Address</strong> that starts with <code>https</code>. That's your Home Assistant Cloud address, or another remote address you've set up.</li>
+      <li>Paste the token and tap <strong>Save</strong>.</li>
+    </ol>
+    <p>The token stays on your device. Hedgeglow talks to your Home Assistant directly, with nothing in between.</p>
+
+    <h2>What works through Home Assistant</h2>
+    <!-- Fill in the version once the BTAlliance release with animations and the power timer ships. -->
+    <table>
+      <thead><tr><th>Feature</th><th>BTAlliance 0.5</th><th>BTAlliance [next version]</th></tr></thead>
+      <tbody>
+        <tr><td>On, off, brightness, colors, whites</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Still scenes and groups</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Animated scenes</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Power timer: power and programs</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <p>With an older version, Hedgeglow tells you what it can't do and uses Bluetooth for the rest. To update, open BTAlliance in HACS and download the latest version.</p>
+
+    <h2>Troubleshooting</h2>
+    <details>
+      <summary>Hedgeglow says it can't reach Home Assistant.</summary>
+      <p>At home, check that your phone is on the same Wi-Fi as Home Assistant and that the address opens in Safari. Away from home, you need an away address that starts with <code>https</code>.</p>
+    </details>
+    <details>
+      <summary>Home Assistant can't reach the lights either.</summary>
+      <p>The lights may have no power, or Home Assistant's Bluetooth may be too far away. Move the Bluetooth proxy closer to the lights, or check the BTAlliance device page for signal strength.</p>
+    </details>
+    <details>
+      <summary>Hedgeglow says it found no lights in Home Assistant.</summary>
+      <p>Set up BTAlliance with the same network name you use in Hedgeglow.</p>
+    </details>
+
+    <div class="callout">
+      <p>BTAlliance is an independent open-source project. Hedgeglow isn't affiliated with it, but its features were contributed back so that everyone using it benefits.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 <a href="https://ampcreative.studio/">AMP Creative Studios</a></span>
+    <nav aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="mailto:alec@ampcreative.studio">Contact</a></nav>
+    <p class="disclaimer">Hedgeglow is an independent app. It isn't made by, endorsed by, or affiliated with Alliance Outdoor Lighting, Home Assistant or the BTAlliance project.</p>
+  </div>
+</footer>
+</body>
+</html>
