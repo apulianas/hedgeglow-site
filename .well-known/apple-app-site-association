@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7E6B9WD6B6.com.apulianas.Hedgeglow"],
+        "components": [{ "/": "/scene/*", "comment": "Shared scenes open in Hedgeglow" }]
+      }
+    ]
+  }
+}

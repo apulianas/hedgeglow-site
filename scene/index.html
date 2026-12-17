@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Shared Scene · Hedgeglow</title>
+<meta name="description" content="Someone shared a lighting scene with you. Open it in Hedgeglow to try it on your lights.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .scene-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 1.25rem; margin: 1.5rem 0; }
+  .scene-bar { display: flex; height: 96px; border-radius: 14px; overflow: hidden; background: var(--bg-alt); }
+  .scene-bar span { flex: 1; }
+  .scene-name { font-size: 1.5rem; font-weight: 700; margin: 1rem 0 .1rem; }
+  .scene-kind { color: var(--muted); margin: 0; }
+  .scene-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Hedgeglow</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#features">Features</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap narrow">
+    <h1>A scene for your lights</h1>
+    <p id="intro">Someone shared a Hedgeglow scene with you.</p>
+
+    <div class="scene-card" id="card" hidden>
+      <div class="scene-bar" id="bar" aria-hidden="true"></div>
+      <p class="scene-name" id="name"></p>
+      <p class="scene-kind" id="kind"></p>
+    </div>
+
+    <div class="scene-actions">
+      <a class="btn" id="open" href="/">Open in Hedgeglow</a>
+      <a class="btn" href="/" aria-disabled="true">Coming soon to the App Store</a>
+    </div>
+    <p class="note">The scene is stored in the link itself, after the #. It never reaches this website. In Hedgeglow you can look it over, choose which lights it uses, and save it to My Scenes.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 <a href="https://ampcreative.studio/">AMP Creative Studios</a></span>
+    <nav aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="mailto:alec@ampcreative.studio">Contact</a></nav>
+    <p class="disclaimer">Hedgeglow is an independent app. It isn't made by, endorsed by, or affiliated with Alliance Outdoor Lighting.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var fragment = location.hash.slice(1);
+  if (!fragment) return;
+  document.getElementById('open').href = 'hedgeglow://scene#' + fragment;
+  try {
+    var text = fragment.replace(/-/g, '+').replace(/_/g, '/');
+    while (text.length % 4) text += '=';
+    var bytes = Uint8Array.from(atob(text), function (c) { return c.charCodeAt(0); });
+    var scene = JSON.parse(new TextDecoder().decode(bytes));
+    if (typeof scene.name !== 'string') return;
+    var bar = document.getElementById('bar');
+    (scene.swatches || []).slice(0, 12).forEach(function (hex) {
+      if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+      var stripe = document.createElement('span');
+      stripe.style.background = hex;
+      bar.appendChild(stripe);
+    });
+    document.getElementById('name').textContent = scene.name.slice(0, 60);
+    document.getElementById('kind').textContent = scene.isAnimated ? 'Animated' : 'Still';
+    document.getElementById('intro').textContent = 'Someone shared this Hedgeglow scene with you.';
+    document.getElementById('card').hidden = false;
+    document.title = scene.name.slice(0, 60) + ' · Hedgeglow';
+  } catch (e) { /* A damaged link still offers the app. */ }
+})();
+</script>
+</body>
+</html>
